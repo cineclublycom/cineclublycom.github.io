@@ -46,7 +46,7 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
   <div class="wrap">
     <a class="logo cond" href="#accueil">Ciné-club <b>Lycom</b></a>
     <nav class="nav" aria-label="Rubriques">
-      <a href="#seances">Programme</a><a href="#critiques">Critiques</a><a href="#projets">Projets</a><a href="#participer">Participer</a>
+      <a href="#seances">Programme</a><a href="#critiques">Critiques</a><a href="#projets">Projets</a><a href="#ressources">Ressources</a><a href="#participer">Participer</a>
     </nav>
   </div>
 </header>
@@ -143,6 +143,23 @@ html{scroll-padding-top:70px;scroll-behavior:smooth}
 </section>
 
 <style>
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.res-cat h3{font-size:26px;padding:22px 0 6px}
+.res-cat ul{list-style:none;margin:0;padding:0}
+.res-cat li{padding:12px 0;border-bottom:1px solid var(--line)}
+.res-cat a{font-weight:800;text-decoration:none;font-size:18px;display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.res-cat a:hover{color:var(--red)}
+.res-cat a::after{content:"\2197";color:var(--red);font-weight:400}
+.res-cat li p{margin:2px 0 0;color:var(--mut);font-size:15px}
+</style>
+<section class="band" id="ressources" aria-labelledby="res-titre" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="cond" id="res-titre">Ressources</h2><span>Pour voir, comprendre et écrire</span></div>
+    <div class="res" id="res"></div>
+  </div>
+</section>
+
+<style>
 .join{background:#111;color:#f3f3f1}
 .join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .join h2{font-size:clamp(44px,7vw,84px);line-height:.9}
@@ -226,6 +243,29 @@ const PROJETS = [
   { nom: 'Podcasts et vidéos', role: 'Enregistrer des discussions, des bandes-annonces ou des making-of.', membres: [] },
 ];
 
+/* RESSOURCES : liens utiles, rangés par rubrique.
+   Modèle à copier dans une rubrique :
+   { nom: 'Nom du site', lien: 'https://adresse-du-site.fr', texte: 'Ce qu\'on y trouve, en une phrase.' },
+   Pour une nouvelle rubrique, copiez tout un bloc { rubrique: ..., liens: [ ... ] },
+*/
+const RESSOURCES = [
+  { rubrique: 'Voir des films', liens: [
+    { nom: 'Henri, Cinémathèque française', lien: 'https://www.cinematheque.fr/henri/', texte: 'Des films rares des collections de la Cinémathèque, à voir gratuitement en ligne.' },
+  ]},
+  { rubrique: 'Comprendre et analyser', liens: [
+    { nom: 'Vocabulaire de l\'analyse filmique', lien: 'https://vocabulaire.ciclic.fr/fr', texte: 'Un cours en ligne interactif de Ciclic pour apprendre les mots du cinéma : cadre, plan, montage, son.' },
+    { nom: 'Transmettre le cinéma', lien: 'https://transmettrelecinema.com', texte: 'Des fiches et des extraits sur les films des dispositifs scolaires, dont Lycéens et apprentis au cinéma.' },
+    { nom: 'Fiches élève du CNC', lien: 'https://www.cnc.fr/cinema/education-a-l-image/lyceens-et-apprentis-au-cinema/dossiers-pedagogiques/fiches-eleve', texte: 'Une fiche illustrée par film pour préparer ou prolonger une séance.' },
+  ]},
+  { rubrique: 'Lire des critiques', liens: [
+    { nom: 'Critikat', lien: 'https://www.critikat.com', texte: 'Une revue de critique de cinéma en ligne : sorties, dossiers, podcasts.' },
+    { nom: 'Le Polyester', lien: 'https://lepolyester.com', texte: 'Critiques, entretiens et festivals, autour du cinéma d\'auteur.' },
+  ]},
+  { rubrique: 'Animer un ciné-club', liens: [
+    { nom: 'Éduscol : cinéma et audiovisuel', lien: 'https://eduscol.education.gouv.fr/6934/cinema-et-audiovisuel', texte: 'La page du ministère, avec un vademecum pour créer et animer un ciné-club au lycée.' },
+  ]},
+];
+
 /* ======================= FIN DE LA ZONE À MODIFIER ======================= */
 
 {
@@ -297,6 +337,12 @@ const PROJETS = [
       </article>`;
     }).join('')}</div>`;
   }
+
+  const safeUrl = u => /^https?:\/\//i.test(String(u || '')) ? esc(u) : '';
+  document.getElementById('res').innerHTML = RESSOURCES.map(r => `<div class="res-cat">
+    <h3 class="cond">${esc(r.rubrique)}</h3>
+    <ul>${(r.liens || []).map(l => `<li>${safeUrl(l.lien) ? `<a href="${safeUrl(l.lien)}" target="_blank" rel="noopener">${esc(l.nom)}</a>` : `<strong>${esc(l.nom)}</strong>`}${l.texte ? `<p>${esc(l.texte)}</p>` : ''}</li>`).join('')}</ul>
+  </div>`).join('');
 
   document.getElementById('poles').innerHTML = PROJETS.map(p => `<div class="pole">
     <h3 class="cond">${esc(p.nom)}</h3><p>${esc(p.role)}</p>
