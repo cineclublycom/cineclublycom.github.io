@@ -4,26 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ciné-club du LYCOM</title>
-<meta name="claude:search" content="Site d'une page pour un ciné-club de lycée : rendez-vous hebdomadaire, programme des séances présenté comme une pellicule, critiques écrites par les membres, équipes de projets et page pour participer. Fond crème, noir et bordeaux, grand titre à empattements, à la manière d'une affiche de cinéma.">
+<meta name="claude:search" content="Site d'une page pour un ciné-club de lycée, dans l'esprit d'une revue de cinéma en ligne : rendez-vous hebdomadaire, programme des séances avec grandes dates, fil de critiques des membres, équipes de projets. Blanc, noir profond et un rouge vif, titres condensés en capitales.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:ital,wght@0,400;0,600;0,800;0,900;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..700&display=swap">
 <style>
-/* VOICE: chaleureux, lycéen, comme une affiche de cinéma de quartier.
-   IDEA: le programme d'une salle de cinéma, avec sa pellicule et son billet.
-   PICTURE: une pellicule dont chaque image est une séance ; un billet pour le rendez-vous.
-   COLOUR and TYPE: crème, noir, bordeaux de l'affiche ; Alfa Slab One + Inter.
-   LAYOUT: grand titre, billet, bande pellicule pleine largeur, puis sections calmes. */
-:root{color-scheme:light dark;--bg:light-dark(#f7f3eb,#151311);--ink:light-dark(#151413,#f2ede4);--acc:light-dark(#8e2a27,#e7756c);--onacc:light-dark(#ffffff,#151311);--mut:light-dark(#5a5550,#b8b0a5);--card:light-dark(#fffdf8,#1f1c19);--line:light-dark(#e2dacb,#3a342e);--film:#121110;--hole:#f3efe6}
+/* VOICE: sobre et percutant, comme une revue de critique de cinéma.
+   IDEA: la une d'un magazine en ligne : bandeau, rubriques, fil d'articles.
+   PICTURE: grandes dates condensées et blocs noirs, la typographie fait l'image.
+   COLOUR and TYPE: blanc, noir #111, un rouge vif ; Archivo condensé pour les titres, Archivo pour le texte.
+   LAYOUT: bandeau logo, une avec rendez-vous, programme en liste, critiques en fil, projets, bandeau noir final. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#111111,#f3f3f1);--red:light-dark(#e3122d,#ff4057);--mut:light-dark(#5c5c5c,#a9a9a6);--line:light-dark(#e4e4e1,#2c2c2c);--soft:light-dark(#f4f4f2,#1a1a1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
-h2{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:clamp(30px,4.5vw,44px)}
-a{color:var(--acc)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.lead{color:var(--mut);max-width:62ch;margin:10px 0 0}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.02;text-wrap:balance}
+.cond{font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(34px,5vw,52px)}
+.sec-head span{color:var(--mut);font-size:15px}
+.cat{color:var(--red);font-weight:800}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -31,152 +34,144 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 
 <style>
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
-.logo{font-family:'Alfa Slab One',Georgia,serif;font-size:20px;color:var(--ink);text-decoration:none}
-.logo span{color:var(--acc)}
-.nav{display:flex;flex-wrap:wrap;gap:2px}
-.nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
-.nav a:hover{background:var(--card);color:var(--acc)}
-@media(max-width:600px){.top{position:static}}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:12px max(5vw,16px)}
+.logo{font-size:30px;text-decoration:none;line-height:1}
+.logo b{color:var(--red);font-weight:inherit}
+.nav{display:flex;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-bottom:3px solid transparent}
+.nav a:hover{border-bottom-color:var(--red)}
+@media(max-width:600px){.top{position:static}.nav a{padding:10px 8px}}
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#accueil">Ciné-club <span>LYCOM</span></a>
-    <nav class="nav" aria-label="Sections du site">
-      <a href="#seances">Séances</a><a href="#critiques">Critiques</a><a href="#projets">Projets</a><a href="#participer">Participer</a>
+    <a class="logo cond" href="#accueil">Ciné-club <b>Lycom</b></a>
+    <nav class="nav" aria-label="Rubriques">
+      <a href="#seances">Programme</a><a href="#critiques">Critiques</a><a href="#projets">Projets</a><a href="#participer">Participer</a>
     </nav>
   </div>
 </header>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
-.hero h1{font-family:'Alfa Slab One',Georgia,serif;font-weight:400;font-size:clamp(56px,11vw,128px);line-height:.95;letter-spacing:-1px}
-.hero .sub{font-weight:900;font-size:clamp(28px,4.5vw,46px);letter-spacing:-1px;margin-top:4px}
-.rule{width:140px;height:5px;background:var(--acc);margin:22px 0 16px}
-.hero p.tag{font-size:clamp(18px,2.2vw,22px);margin:0;max-width:30ch}
-.ticket{position:relative;background:var(--acc);color:var(--onacc);padding:24px 28px;border-radius:10px;
-  -webkit-mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
-  mask:radial-gradient(circle 14px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 14px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
-.ticket small{display:block;font-size:14px;font-weight:600;opacity:.85}
-.ticket .day{font-size:26px;font-weight:800;margin-top:6px}
-.ticket .hour{font-size:clamp(44px,6vw,60px);font-weight:900;letter-spacing:-1px;line-height:1.05;white-space:nowrap}
-.ticket .room{font-size:24px;font-weight:600}
-.ticket .since{border-top:2px dashed currentColor;margin-top:14px;padding-top:10px;font-size:15px;font-weight:600}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.une{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:stretch}
+.une h1{font-size:clamp(52px,9vw,112px);line-height:.9}
+.une h1 em{font-style:normal;color:var(--red)}
+.une .tag{font-size:clamp(19px,2.2vw,23px);line-height:1.4;margin:22px 0 0;max-width:34ch}
+.rdv{background:var(--ink);color:var(--bg);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.rdv .lbl{font-weight:800;color:var(--red);font-size:15px}
+.rdv .day{font-size:clamp(30px,3.6vw,40px);margin-top:6px}
+.rdv .hour{font-size:clamp(52px,6vw,84px);line-height:.88;white-space:nowrap}
+.rdv .room{font-size:clamp(26px,3vw,34px);margin-top:6px}
+.rdv .since{border-top:1px solid color-mix(in srgb,var(--bg) 35%,transparent);padding-top:12px;font-size:15px}
+@media(max-width:760px){.une{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="accueil">
-  <div class="wrap hero">
+<section class="band" id="accueil" style="padding-bottom:clamp(24px,3vw,40px)">
+  <div class="wrap une">
     <div>
-      <h1>CINÉ-CLUB</h1>
-      <div class="sub">DU LYCOM</div>
-      <div class="rule"></div>
-      <p class="tag">Un espace pour découvrir, partager et faire vivre le cinéma au lycée.</p>
+      <h1 class="cond">Voir, débattre,<br><em>faire</em> du cinéma.</h1>
+      <p class="tag">Le ciné-club du LYCOM : un espace pour découvrir, partager et faire vivre le cinéma au lycée.</p>
     </div>
-    <div class="ticket" aria-label="Rendez-vous du ciné-club">
-      <small>Rendez-vous</small>
-      <div class="day" id="rv-jour"></div>
-      <div class="hour" id="rv-heure"></div>
-      <div class="room" id="rv-salle"></div>
+    <aside class="rdv" aria-label="Rendez-vous du ciné-club">
+      <div>
+        <div class="lbl">Rendez-vous |</div>
+        <div class="day cond" id="rv-jour"></div>
+        <div class="hour cond" id="rv-heure"></div>
+        <div class="room cond" id="rv-salle"></div>
+      </div>
       <div class="since" id="rv-depuis"></div>
-    </div>
+    </aside>
   </div>
 </section>
 
 <style>
-.strip-band{background:var(--film);color:#f2ede4;padding:0}
-.holes{height:28px;background-image:linear-gradient(90deg,transparent 10px,var(--hole) 10px,var(--hole) 24px,transparent 24px);background-size:36px 12px;background-repeat:repeat-x;background-position:6px center}
-.strip-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;padding:18px max(5vw,16px) 0;max-width:calc(1180px + 10vw);margin:0 auto}
-.strip-head h2{color:#f2ede4}
-.toggle{background:transparent;color:#f2ede4;border:2px solid #f2ede4;border-radius:999px;padding:8px 16px;font:600 15px Inter,sans-serif;min-height:44px;cursor:pointer}
-.toggle:hover{background:#f2ede4;color:#121110}
-.frames{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(5vw,16px)}
-.frame{flex:0 0 min(300px,80vw);scroll-snap-align:start;background:#26221f;border-radius:4px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:6px;border-top:4px solid #e7756c}
-.frame.past{opacity:.55;border-top-color:#6f6860}
-.frame .when{font-weight:800;font-size:15px;color:#f3c9c4;white-space:nowrap}
-.frame .kind{font-size:13px;font-weight:600;color:#c9c1b6}
-.frame h3{font-size:21px;font-weight:800;color:#fff}
-.frame h3 i{font-style:italic}
-.frame .meta{font-size:14px;color:#d8d0c5}
-.frame p{margin:4px 0 0;font-size:15px;color:#ece6dc}
-.empty-film{padding:18px max(5vw,16px);color:#d8d0c5}
-.next{display:inline-block;background:#e7756c;color:#121110;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;align-self:flex-start}
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:clamp(16px,3vw,32px);padding:22px 0;border-bottom:1px solid var(--line)}
+.prog li.past{opacity:.5}
+.date{text-align:left}
+.date .d{font-size:64px;line-height:.85}
+.date .m{font-weight:800;font-size:15px;margin-top:6px}
+.date .w{color:var(--mut);font-size:14px}
+.prog h3{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.01em}
+.prog .meta{color:var(--mut);font-size:15px;margin-top:4px}
+.prog p{margin:8px 0 0;max-width:68ch}
+.next{display:inline-block;background:var(--red);color:#fff;font-size:13px;font-weight:800;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.tools{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:transparent;color:var(--ink);border:2px solid var(--ink);padding:9px 18px;font:700 15px Archivo,sans-serif;min-height:44px;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.none{padding:26px 0;border-bottom:1px solid var(--line);font-size:19px}
+.none strong{display:block;font-size:clamp(24px,3vw,30px)}
+@media(max-width:520px){.prog li{grid-template-columns:76px minmax(0,1fr)}.date .d{font-size:48px}}
 </style>
-<section class="strip-band" id="seances" aria-labelledby="seances-titre">
-  <div class="holes" aria-hidden="true"></div>
-  <div class="strip-head">
-    <h2 id="seances-titre">Au programme</h2>
-    <button class="toggle" id="toggle-past" type="button" aria-pressed="false">Voir aussi les séances passées</button>
-  </div>
-  <div class="frames" id="frames" tabindex="0" aria-label="Liste des séances, faire défiler horizontalement"></div>
-  <div class="holes" aria-hidden="true"></div>
-</section>
-
-<style>
-.crits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:26px}
-.crit{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
-.crit h3{font-size:22px;font-weight:800}
-.crit .ref{color:var(--mut);font-size:14px;margin-top:4px}
-.crit .body p{margin:12px 0 0}
-.crit .by{margin-top:14px;font-size:14px;font-weight:600;color:var(--acc)}
-.crit details summary{cursor:pointer;font-weight:600;color:var(--acc);margin-top:10px;min-height:44px;display:flex;align-items:center}
-.empty{background:var(--card);border:2px dashed var(--line);border-radius:8px;padding:26px;margin-top:26px;max-width:640px}
-.empty strong{display:block;font-size:18px;margin-bottom:4px}
-</style>
-<section class="band" id="critiques" aria-labelledby="crit-titre">
+<section class="band" id="seances" aria-labelledby="seances-titre" style="padding-top:clamp(24px,3vw,40px)">
   <div class="wrap">
-    <h2 id="crit-titre">Critiques</h2>
-    <p class="lead">Les avis des membres du ciné-club sur les films vus ensemble, ou sur leurs coups de cœur.</p>
+    <div class="sec-head"><h2 class="cond" id="seances-titre">Programme</h2><span>Les prochaines séances</span></div>
+    <ul class="prog" id="prog"></ul>
+    <div class="tools"><button class="btn" id="toggle-past" type="button" aria-pressed="false">Voir aussi les séances passées</button></div>
+  </div>
+</section>
+
+<style>
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 40px}
+.crit{padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.crit h3{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:4px}
+.crit h3 i{font-style:italic}
+.crit .ref{color:var(--mut);font-size:15px;margin-top:4px}
+.crit .body p{margin:12px 0 0}
+.crit .by{margin-top:12px;font-size:14px;font-weight:700}
+.crit details summary{cursor:pointer;font-weight:800;color:var(--red);margin-top:8px;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="band" id="critiques" aria-labelledby="crit-titre" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="cond" id="crit-titre">Critiques</h2><span>Les avis des membres</span></div>
     <div id="crits"></div>
   </div>
 </section>
 
 <style>
-.poles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:0;margin-top:26px;border-top:2px solid var(--ink)}
-.pole{padding:20px 22px 22px 0;border-bottom:1px solid var(--line)}
-.pole h3{font-size:20px;font-weight:800}
-.pole p{margin:6px 0 10px;color:var(--mut)}
+.poles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 40px}
+.pole{padding:22px 0;border-bottom:1px solid var(--line)}
+.pole h3{font-size:30px}
+.pole p{margin:6px 0 12px;color:var(--mut)}
 .who{display:flex;flex-wrap:wrap;gap:6px}
-.who span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:600}
-.who .open{border-style:dashed;color:var(--acc)}
+.who span{border:1px solid var(--ink);padding:2px 10px;font-size:14px;font-weight:700}
+.who .open{border-color:var(--red);color:var(--red)}
 </style>
-<section class="band" id="projets" aria-labelledby="proj-titre" style="background:var(--card)">
+<section class="band" id="projets" aria-labelledby="proj-titre">
   <div class="wrap">
-    <h2 id="proj-titre">Les projets</h2>
-    <p class="lead">Chacun s'investit à sa manière. Rejoignez une équipe, ou proposez-en une nouvelle.</p>
+    <div class="sec-head"><h2 class="cond" id="proj-titre">Projets</h2><span>Chacun s'investit à sa manière</span></div>
     <div class="poles" id="poles"></div>
   </div>
 </section>
 
 <style>
-.join{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.join ul{padding-left:20px;margin:14px 0 0}
-.join li{margin:6px 0}
-.open-to{background:var(--acc);color:var(--onacc);padding:22px 24px;border-radius:8px;font-weight:700;font-size:18px;line-height:1.45}
-.open-to p{margin:0}
-.open-to .contact{margin-top:14px;font-weight:600;font-size:16px}
-@media(max-width:760px){.join{grid-template-columns:minmax(0,1fr)}}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.join{background:#111;color:#f3f3f1}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.join h2{font-size:clamp(44px,7vw,84px);line-height:.9}
+.join h2 em{font-style:normal;color:#ff4057}
+.join ul{list-style:none;padding:0;margin:0}
+.join li{padding:12px 0;border-bottom:1px solid #333}
+.join li:first-child{border-top:1px solid #333}
+.join .open-to{font-size:clamp(20px,2.2vw,24px);font-weight:700;line-height:1.35;margin:22px 0 0}
+.join .contact{margin-top:14px;color:#bdbdb9}
+footer{background:#111;color:#9a9a96;font-size:14px;border-top:1px solid #2c2c2c}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+@media(max-width:760px){.join .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="participer" aria-labelledby="part-titre">
-  <div class="wrap join">
+<section class="band join" id="participer" aria-labelledby="part-titre">
+  <div class="wrap">
     <div>
-      <h2 id="part-titre">Participer</h2>
-      <p class="lead">Pas besoin d'être expert : il suffit d'aimer les films, ou d'avoir envie de les découvrir.</p>
-      <ul>
-        <li>Venez à une réunion, le mercredi de 13h à 14h.</li>
-        <li>Pas disponible ce jour-là ? Transmettez vos idées et rejoignez les projets qui vous tentent.</li>
-        <li>Envie d'écrire une critique ? Envoyez votre texte à l'équipe du site.</li>
-      </ul>
-    </div>
-    <div class="open-to">
-      <p>Ouvert à tous les élèves et étudiants du lycée, que vous suiviez ou non un enseignement de cinéma-audiovisuel.</p>
+      <h2 class="cond" id="part-titre">Rejoindre<br>le <em>ciné-club</em></h2>
+      <p class="open-to">Ouvert à tous les élèves et étudiants du lycée, que vous suiviez ou non un enseignement de cinéma-audiovisuel.</p>
       <p class="contact" id="contact"></p>
     </div>
+    <ul>
+      <li>Venez à une réunion, le mercredi de 13h à 14h. Pas besoin d'être expert.</li>
+      <li>Pas disponible ce jour-là ? Transmettez vos idées et rejoignez les projets qui vous tentent.</li>
+      <li>Envie d'écrire une critique ? Envoyez votre texte à l'équipe du site.</li>
+    </ul>
   </div>
 </section>
 
-<footer class="band" style="padding-top:22px;padding-bottom:28px">
+<footer class="band" style="padding-top:20px;padding-bottom:26px">
   <div class="wrap">
     <span>Site tenu par les membres du ciné-club du LYCOM.</span>
     <span id="maj"></span>
@@ -238,7 +233,7 @@ const PROJETS = [
   const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
   const JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
   const parse = d => { const [y,m,j] = String(d).split('-').map(Number); return new Date(y, (m||1)-1, j||1); };
-  const fmt = d => { const x = parse(d); return isNaN(x) ? esc(d) : `${JOURS[x.getDay()]} ${x.getDate()} ${MOIS[x.getMonth()]} ${x.getFullYear()}`; };
+  const fmt = d => { const x = parse(d); return isNaN(x) ? esc(d) : `${x.getDate()} ${MOIS[x.getMonth()]} ${x.getFullYear()}`; };
   const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
   document.getElementById('rv-jour').textContent = CLUB.jour;
@@ -249,31 +244,32 @@ const PROJETS = [
   document.getElementById('maj').textContent = 'Dernière mise à jour : ' + CLUB.miseAJour;
 
   let showPast = false;
-  const framesEl = document.getElementById('frames');
+  const progEl = document.getElementById('prog');
   const btn = document.getElementById('toggle-past');
   const renderSeances = () => {
     const all = [...SEANCES].sort((a,b) => parse(a.date) - parse(b.date));
     const up = all.filter(s => parse(s.date) >= today);
     const list = showPast ? all : up;
-    btn.hidden = all.length === up.length;
+    btn.parentElement.hidden = all.length === up.length;
     if (!list.length) {
-      framesEl.innerHTML = `<div class="empty-film">La prochaine séance sera annoncée très bientôt. En attendant, rendez-vous le mercredi, de 13h à 14h.</div>`;
+      progEl.innerHTML = `<li class="none" style="display:block"><strong class="cond">Prochaine séance : bientôt</strong>Le programme est en préparation. En attendant, rendez-vous le mercredi, de 13h à 14h.</li>`;
       return;
     }
-    framesEl.innerHTML = list.map(s => {
-      const past = parse(s.date) < today;
+    progEl.innerHTML = list.map(s => {
+      const x = parse(s.date), past = x < today;
       const isNext = up.length && s === up[0];
       const meta = [s.realisation, s.annee, s.duree].filter(Boolean).map(esc).join(' · ');
       const titre = s.type === 'Projection' ? `<i>${esc(s.titre)}</i>` : esc(s.titre);
-      return `<article class="frame${past ? ' past' : ''}">
-        ${isNext ? '<span class="next">Prochaine séance</span>' : ''}
-        <div class="when">${fmt(s.date)}</div>
-        <div class="kind">${esc(s.type || 'Séance')}${past ? ' · passée' : ''}</div>
-        <h3>${titre}</h3>
-        ${meta ? `<div class="meta">${meta}</div>` : ''}
-        ${s.texte ? `<p>${esc(s.texte)}</p>` : ''}
-        ${s.presentePar ? `<div class="meta">Présentée par ${esc(s.presentePar)}</div>` : ''}
-      </article>`;
+      return `<li class="${past ? 'past' : ''}">
+        <div class="date"><div class="d cond">${isNaN(x) ? '' : x.getDate()}</div><div class="m">${isNaN(x) ? esc(s.date) : MOIS[x.getMonth()] + ' ' + x.getFullYear()}</div><div class="w">${isNaN(x) ? '' : JOURS[x.getDay()]}</div></div>
+        <div>
+          <div><span class="cat">${esc(s.type || 'Séance')} |</span>${isNext ? '<span class="next">Prochaine séance</span>' : ''}${past ? ' <span class="meta">passée</span>' : ''}</div>
+          <h3>${titre}</h3>
+          ${meta ? `<div class="meta">${meta}</div>` : ''}
+          ${s.texte ? `<p>${esc(s.texte)}</p>` : ''}
+          ${s.presentePar ? `<div class="meta">Présentée par ${esc(s.presentePar)}</div>` : ''}
+        </div>
+      </li>`;
     }).join('');
   };
   btn.addEventListener('click', () => {
@@ -282,31 +278,28 @@ const PROJETS = [
     btn.textContent = showPast ? 'Masquer les séances passées' : 'Voir aussi les séances passées';
     renderSeances();
   });
-  framesEl.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') framesEl.scrollBy({ left: 310 });
-    if (e.key === 'ArrowLeft') framesEl.scrollBy({ left: -310 });
-  });
   renderSeances();
 
   const critsEl = document.getElementById('crits');
   const crits = [...CRITIQUES].sort((a,b) => parse(b.date) - parse(a.date));
   if (!crits.length) {
-    critsEl.innerHTML = `<div class="empty"><strong>Les premières critiques arrivent.</strong>Vous avez vu un film qui vous a marqué ? Écrivez quelques lignes et confiez-les à l'équipe Critiques.</div>`;
+    critsEl.innerHTML = `<div class="none"><strong class="cond">Les premières critiques arrivent</strong>Vous avez vu un film qui vous a marqué ? Écrivez quelques lignes et confiez-les à l'équipe Critiques.</div>`;
   } else {
-    critsEl.innerHTML = `<div class="crits">${crits.map(c => {
+    critsEl.innerHTML = `<div class="feed">${crits.map(c => {
       const paras = String(c.texte || '').split(/\n\s*\n/).filter(Boolean).map(p => `<p>${esc(p)}</p>`);
       const first = paras.slice(0, 1).join(''), rest = paras.slice(1).join('');
       return `<article class="crit">
+        <span class="cat">Critique |</span>
         <h3><i>${esc(c.film)}</i></h3>
         <div class="ref">${[c.realisation, c.annee].filter(Boolean).map(esc).join(', ')}</div>
         <div class="body">${first}${rest ? `<details><summary>Lire la suite</summary>${rest}</details>` : ''}</div>
-        <div class="by">${esc(c.auteur)}${c.date ? ' · ' + fmt(c.date) : ''}</div>
+        <div class="by">Par ${esc(c.auteur)}${c.date ? ' · ' + fmt(c.date) : ''}</div>
       </article>`;
     }).join('')}</div>`;
   }
 
   document.getElementById('poles').innerHTML = PROJETS.map(p => `<div class="pole">
-    <h3>${esc(p.nom)}</h3><p>${esc(p.role)}</p>
+    <h3 class="cond">${esc(p.nom)}</h3><p>${esc(p.role)}</p>
     <div class="who">${(p.membres || []).map(m => `<span>${esc(m)}</span>`).join('')}<span class="open">${(p.membres || []).length ? 'Encore de la place' : 'Cherche volontaires'}</span></div>
   </div>`).join('');
 }
